@@ -26,7 +26,7 @@ http://localhost:15004/jade?inj=*
 Open a new tab and run Tplmap against the vulnerable endpoint.
 
 ```
-$ ./tplmap.py -u http://localhost:15004/jade?inj=*
+$ ./tplmap.py -u 'http://localhost:15004/jade?inj=*'
 [+] Tplmap 0.1b
     Automatic Server-Side Template Injection Detection and Exploitation Tool
 
