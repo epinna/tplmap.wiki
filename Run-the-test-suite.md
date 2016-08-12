@@ -1,4 +1,4 @@
-Tplmap comes along with a suit of scripts to help running the tool against the template engines supported by the exploitation tools. The testing scripts below raise vulnerable web services which can be used to test the tool manually in addition to the standard automatic testing. 
+Tplmap comes along with a suit of scripts to help running the tool against the template engines supported by the exploitation tools. The testing scripts below raise vulnerable web servers which can be used to run automatic tests and test the tool manually as well. 
 
 ```
 $ cd ./tests/
@@ -13,14 +13,19 @@ run_python_tests.sh
 Manual testing
 --------------
 
-Run the script related to the selected vulnerable environment. See below the execution of `run_node_tests.sh` to run a nodejs web service running vulnerable code on Jade template engine.
+Run the script related to the selected vulnerable environment. See below the execution of `run_node_tests.sh` to run a nodejs web service running endpoints vulnerable to SSTI for Jade and Nunjuck template engine.
 
 ```
 $ ./run_node_tests.sh
-Starting web server. Press ctrl-C to quit. Run with --test to run automated tests.
 Exposed testing APIs:
 
 http://localhost:15004/jade?inj=*
+http://localhost:15004/blind/jade?inj=*
+http://localhost:15004/nunjucks?inj=*
+http://localhost:15004/blind/nunjucks?inj=*
+
+Web server standard output and error are redirected to file
+/tmp/tmp.2BnmKv9b
 ```
 
 Open a new tab and run Tplmap against the vulnerable endpoint.
@@ -52,12 +57,12 @@ $ ./tplmap.py -u 'http://localhost:15004/jade?inj=*'
     --download REMOTE LOCAL to download remote files
 ```
 
-Run the suggested options to exploit the vulnerable endpoint. Use the other scripts to raise similar environments for different web services in Java, Python, and PHP.
+Run the suggested options to exploit the vulnerable endpoint. Use the other scripts to raise other environments for Java, Python, and PHP.
 
 Automatic testing
 -----------------
 
-The automatic test can be run using the same scripts with the `--test` options. Please note the automating testing output is stuffed with verbose web service errors caused by the detection. The result of the automated tests can be seen by the the test summary printed by Python unittest as in the example below.
+The automatic test can be run using the same scripts with the `--test` options. Please note the dependencies automatic installation can print garbage text. The result of the automated tests can be seen by the the test summary printed by Python unittest as in the example below.
 
 ```
 $ ./run_php_tests.sh --test
@@ -72,5 +77,5 @@ OK
 $
 ```
 
-
+The testing scripts install libraries and dependencies in the folder `tests/env_*_tests/lib/`. If any test suite stop working just delete the `lib/` content. Run `rm -r tests/env_*_tests/lib/*` to reset the whole testing environment.
 
