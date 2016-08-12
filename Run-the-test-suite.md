@@ -77,5 +77,5 @@ OK
 $
 ```
 
-The testing scripts install libraries and dependencies in the folder `tests/env_*_tests/lib/`. If any test suite stop working just delete the `lib/` content. Run `rm -r tests/env_*_tests/lib/*` to reset the whole testing environment.
+The testing scripts install libraries and dependencies in the folder `tests/env_*_tests/lib/`. If any test script stops working just delete the `lib/` content and start over. Run `rm -r tests/env_*_tests/lib/*` to reset all the testing environments.
 
